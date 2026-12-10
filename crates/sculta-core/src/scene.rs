@@ -2205,7 +2205,8 @@ mod tests {
         let mut mesh = primitives::make_box(2.0, 2.0, 2.0, 1);
         mesh.faces.pop();
         let inv = MeshInvariants::compute(&mesh);
-        let entry = Arc::new(CachedPart::new(Arc::new(mesh), inv, None, None));
+        let certs = mesh.certificates();
+        let entry = Arc::new(CachedPart::new(Arc::new(mesh), inv, certs, None, None));
         let mut scene = Scene::new();
         scene.parts.insert("open".into(), Arc::clone(&entry));
         let report = scene.lint(crate::invariants::LintOptions::default());
